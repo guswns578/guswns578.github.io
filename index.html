@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>류현준 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE work shown to engineers: an inspection report, calm and exact
+   IDEA a QA inspection sheet: every score gets a second check before it is believed
+   PICTURE the four-axis judging line, a sample travelling through it and landing in adopt / regenerate / human review
+   COLOUR white ground, ink #101418, one warm yellow slab on the key figure, red only for failures
+   TYPE Manrope for figures + Pretendard for Korean text
+   LAYOUT laptop: name left, four figures right, judging line full width below; phone: name, line, figures */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#56616b,#9ba6b0);--line:light-dark(#e2e5e8,#2b3239);--soft:light-dark(#f3f4f5,#171d23);--quiet:light-dark(#b9c0c6,#4b555e);--bad:light-dark(#d4452f,#ff7a63);--yel:#ffd84a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.num{font-family:Manrope,"Pretendard Variable",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,72px);font-weight:800;line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:750}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 10px}
+ul{margin:6px 0 14px;padding-left:20px}
+li{margin:5px 0}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
+nav b{font-size:17px;flex:none}
+nav .links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;color:var(--mute);font-size:15px;padding:8px 10px;border-radius:8px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"t f" "p p";gap:28px 48px;align-items:end}
+.ht{grid-area:t}.hf{grid-area:f}.hp{grid-area:p}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.5;margin:16px 0 12px;max-width:34em}
+.lead b{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--yel) 70%,transparent) 0)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.fg{padding:14px 14px 16px 0;border-bottom:1px solid var(--line)}
+.fg:nth-child(odd){padding-right:18px}
+.fg .v{font-size:clamp(26px,3vw,36px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.fg .v small{font-size:.55em;font-weight:700;color:var(--mute)}
+.fg .k{font-size:14px;color:var(--mute);margin-top:4px}
+.fg.key .v span.hl{background:var(--yel);color:#101418;padding:0 6px;border-radius:4px}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;align-items:baseline;margin-bottom:10px}
+.cap b{font-size:17px}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.fig{position:relative;height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{fill:var(--ink);font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif}
+.fig .m{fill:var(--mute)}
+.fig .bx{fill:var(--bg);stroke:var(--quiet);stroke-width:1.5}
+.fig .o.on .bx{fill:var(--soft);stroke:var(--ink);stroke-width:2.5}
+.fig .wire{fill:none;stroke:var(--quiet);stroke-width:1.5}
+.alt{background:var(--soft)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 48px;align-items:end;margin-bottom:28px}
+.sec-h p{margin:0;font-size:17px;color:var(--mute)}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px}
+.case .tag{font-size:14px;color:var(--mute)}
+.case h3{margin-top:2px}
+dl.ps{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px}
+dl.ps dt{font-weight:700;color:var(--mute)}
+dl.ps dd{margin:0}
+.bars{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(6.5em,max-content) minmax(0,1fr) minmax(4.6em,max-content);gap:10px;align-items:center;font-size:15px}
+.row .v{font-weight:700;text-align:right}
+.tr{position:relative;height:22px;background:var(--soft);border-radius:4px}
+.alt .tr{background:color-mix(in srgb,var(--quiet) 30%,var(--bg))}
+.b{height:100%;width:var(--w);background:var(--ink);border-radius:4px;transform-origin:left center}
+.b.bad{background:var(--bad)}.b.q{background:var(--quiet)}
+.th{position:absolute;top:-5px;bottom:-5px;left:var(--x);border-left:2px dashed var(--ink)}
+.thl{font-size:14px;color:var(--mute);position:relative;height:18px}
+.thl span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}
+.js .grow .b{transform:scaleX(0)}
+.js .grow.in .b{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .grow.in .row:nth-child(2) .b{transition-delay:.15s}
+.js .grow.in .row:nth-child(3) .b{transition-delay:.3s}
+.units{display:grid;grid-template-columns:repeat(13,14px);gap:3px}
+.units i{width:14px;height:14px;border-radius:3px;background:var(--bad)}
+.units i.ok{background:var(--ink)}
+.js .grow .units i{opacity:0;transform:scale(.4)}
+.js .grow.in .units i{opacity:1;transform:none;transition:opacity .3s,transform .3s;transition-delay:calc(var(--i)*6ms)}
+.uk{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.uk i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--bad)}
+.uk i.ok{background:var(--ink)}
+.pj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 56px;align-items:start}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mute);margin:14px 0 4px}
+.meta a{color:var(--ink)}
+.stack-t{font-size:14px;color:var(--mute);margin:0 0 18px}
+h4{font-size:16px;margin:20px 0 4px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.alt .panel{border-color:transparent}
+.calc .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.calc .big .num{font-size:clamp(56px,7vw,76px);font-weight:800;line-height:1}
+.calc .big span{font-size:18px}
+.strip{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;margin-bottom:12px}
+.cut{width:40px;height:52px;border-radius:5px;border:1.5px solid var(--quiet);background:var(--soft)}
+.cut.last{border-color:var(--ink);background:var(--yel)}
+.ctl{display:grid;grid-template-columns:max-content minmax(0,1fr) 3.2em;gap:12px;align-items:center;margin:8px 0}
+.ctl label{font-weight:600;font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--quiet)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--quiet)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--yel);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--yel)}
+.pre{display:flex;gap:8px;flex-wrap:wrap}
+.pre button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.pre button:hover{border-color:var(--ink)}
+.pre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 18px;font-size:15px}
+.chips span{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px}
+.chips span.k{border-color:var(--ink)}
+.chips em{font-style:normal;color:var(--mute)}
+.chips i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600;border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right}
+td .mini{display:block;height:6px;margin-top:6px;background:var(--quiet);border-radius:3px;width:var(--w)}
+tr.best td{font-weight:700}
+tr.best td .mini{background:var(--ink)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 40px}
+.paper{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:18px}
+.paper b{display:block;font-size:17px;line-height:1.45}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:8px}
+.ways div{border-top:2px solid var(--ink);padding-top:12px}
+footer.band{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+footer .mute{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+footer .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+footer .btn{border-color:var(--bg)}
+footer .btn.pri{background:var(--yel);color:#101418;border-color:var(--yel)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "f"}.pj,.sec-h{grid-template-columns:minmax(0,1fr)}footer .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.cases,.cols2{grid-template-columns:minmax(0,1fr)}.ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.fig{height:556px}}
+@media(max-width:600px){nav .wrap{gap:12px}nav b{display:none}table{font-size:14px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}.case{padding:18px 16px}.row{grid-template-columns:minmax(5.5em,max-content) minmax(0,1fr) max-content}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grow .b,.js .grow .units i{transform:none!important;opacity:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="섹션"><div class="wrap"><b>류현준</b><div class="links"><a href="#cases">검증 사례</a><a href="#webtoon">웹툰 LoRA</a><a href="#action">행동 인식</a><a href="#fashion">가상 피팅</a><a href="#ink">선화 · 논문</a><a href="#contact">연락</a></div></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div class="ht">
+    <p class="mute" style="margin:0 0 8px;font-size:16px">AI · 데이터 엔지니어 포트폴리오</p>
+    <h1>류현준</h1>
+    <p class="lead">AI 결과물이 <b>실제로 쓸 만한지 기준을 만들고</b>, 점수가 좋아 보일 때 <b>그 점수부터 검증</b>합니다.</p>
+    <div class="facts"><span>서경대학교 전자컴퓨터공학과 · 2028.02 졸업 예정</span><span>산학협력단 학부연구원 · 2026.04 ~</span><span>겨울방학 인턴 가능 · 2026.12 ~ 2027.02</span></div>
+    <div class="btns"><a class="btn pri" href="#cases">검증 사례 보기</a><a class="btn" href="https://github.com/guswns578">GitHub</a></div>
+  </div>
+  <div class="hf figs" aria-label="핵심 수치">
+    <div class="fg"><div class="v num"><span class="cu" data-to="95.4" data-d="1">95.4</span>%</div><div class="k">캐릭터 판별 균형 정확도<br>흑백 선화용 재보정</div></div>
+    <div class="fg key"><div class="v num"><small>0.483 →</small> <span class="hl"><span class="cu" data-to="0.147" data-d="3">0.147</span></span></div><div class="k">누수를 걷어낸 행동 인식 mAP<br>개발셋 대신 공식 검증셋 기준</div></div>
+    <div class="fg"><div class="v num"><small>22% →</small> <span class="cu" data-to="94" data-d="0">94</span>%</div><div class="k">판매자 정체성 유사도<br>실제 사진끼리 기준선 대비</div></div>
+    <div class="fg"><div class="v num"><small>10.74% →</small> <span class="cu" data-to="0.008" data-d="3">0.008</span>%</div><div class="k">미학습 원고의 선 소실<br>잉크 변환 모델</div></div>
+  </div>
+  <div class="hp">
+    <div class="cap"><b>총점 하나 대신, 네 축을 따로 판정합니다</b><span class="legend"><span><i style="background:var(--ink)"></i>통과</span><span><i style="background:var(--bad);border-color:var(--bad)"></i>실패</span><span><i style="background:var(--yel)"></i>판정 불가</span></span></div>
+    <div class="fig" id="flow" role="img" aria-label="생성 후보가 정체성·포즈·스타일·생산 적합성 네 축 판정을 거쳐 자동 채택, 부분 재생성, 사람 검수 중 하나로 가는 흐름"></div>
+    <p class="small mute" style="margin-top:12px">웹툰 제작사 산학협력 과제에서 만든 평가 흐름. 포즈가 좋아도 다른 캐릭터면 통과하지 않도록 축마다 최소 기준을 두고, 복합 점수는 후보 정렬에만 씁니다.</p>
+  </div>
+</div></header>
+
+<section class="band alt" id="cases"><div class="wrap">
+  <div class="sec-h"><h2>좋아 보이는 점수를 먼저 의심한 네 번</h2><p>모델을 바꾸기 전에, 이 점수와 데이터를 믿어도 되는지부터 확인했습니다.</p></div>
+  <div class="cases">
+    <article class="case">
+      <div><div class="tag">행동 인식 · 평가 데이터 누수</div><h3>개발셋 점수가 공식 검증셋의 3배였습니다</h3></div>
+      <div class="bars grow">
+        <div class="row"><span>무작위 개발셋</span><div class="tr"><div class="b bad" style="--w:96.6%"></div></div><span class="v num">0.483</span></div>
+        <div class="row"><span>공식 검증셋</span><div class="tr"><div class="b" style="--w:29.4%"></div></div><span class="v num">0.147</span></div>
+      </div>
+      <dl class="ps">
+        <dt>원인</dt><dd>같은 사람이 학습과 개발셋 양쪽에 섞여, 행동이 아니라 사람의 자세 습관을 외움 (팔짱 0.93 vs 0.05)</dd>
+        <dt>해결</dt><dd>사람 ID가 없어 <b>옷 색 히스토그램으로 영상을 사람 단위로 묶어</b> 재분할. 검증셋 37명이 37묶음으로 나뉘는지 눈으로 확인</dd>
+        <dt>결과</dt><dd>이후 개발셋 수치가 공식 검증셋과 같은 방향으로 움직임</dd>
+      </dl>
+    </article>
+    <article class="case">
+      <div><div class="tag">웹툰 LoRA · 거짓 성공</div><h3>포즈 지표가 실패한 그림을 통과시켰습니다</h3></div>
+      <div class="bars grow">
+        <div class="row"><span>수정 전</span><div class="tr"><div class="b bad" style="--w:80.9%"></div><div class="th" style="--x:64.3%"></div></div><span class="v num">0.566</span></div>
+        <div class="row"><span>수정 후</span><div class="tr"><div class="b" style="--w:60.3%"></div><div class="th" style="--x:64.3%"></div></div><span class="v num">0.422</span></div>
+        <div class="row" style="margin-top:-4px"><span></span><div class="thl"><span style="--x:64.3%">통과 기준 0.45</span></div><span></span></div>
+      </div>
+      <dl class="ps">
+        <dt>원인</dt><dd>관절 비교 전 <b>회전까지 허용하는 Procrustes 정렬</b>이 옆으로 돌아간 몸을 목표 포즈에 맞게 돌려 놓고 채점</dd>
+        <dt>해결</dt><dd>이동·크기만 맞추고 회전은 맞추지 않도록 변경. 방향도 포즈의 일부로 봄</dd>
+        <dt>결과</dt><dd>같은 사례가 기준 아래로 내려가 실패로 바르게 분류</dd>
+      </dl>
+    </article>
+    <article class="case">
+      <div><div class="tag">행동 인식 · 판정 기준 검증</div><h3>행동마다 맞춘 기준이 오검출을 두 배로 늘렸습니다</h3></div>
+      <div class="bars grow">
+        <div class="row"><span>공통 기준 0.20</span><div class="tr"><div class="b" style="--w:50.5%"></div></div><span class="v num">37,889</span></div>
+        <div class="row"><span>행동별 최적</span><div class="tr"><div class="b bad" style="--w:94.4%"></div></div><span class="v num">70,785</span></div>
+      </div>
+      <p class="small mute" style="margin:-6px 0 0">검증셋 오검출 건수. micro F1은 33.75 → 27.35, 표본이 적은 행동만 0.20을 유지한 절충안도 29.18</p>
+      <dl class="ps">
+        <dt>원인</dt><dd>40종 중 19종은 개발셋 양성 영상이 5개 미만, 5종은 아예 없음. 몇 안 되는 사례에 맞춘 기준이 일반화되지 않음</dd>
+        <dt>판단</dt><dd>맞힌 수는 20,469 → 21,185로 조금 늘었지만 <b>공통 기준 유지</b></dd>
+      </dl>
+    </article>
+    <article class="case">
+      <div><div class="tag">선화 변환 · 정답 데이터 감사</div><h3>정답 후보 169쌍 중 167쌍에 다른 차이가 섞여 있었습니다</h3></div>
+      <div class="grow" style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center">
+        <div class="units" id="units" aria-label="169쌍 중 167쌍 불량"></div>
+        <div class="uk" style="flex-direction:column;gap:6px"><span><i></i>배경·먹칠·재작화·정렬 차이 섞임 167</span><span><i class="ok"></i>선 굵기 변화만 2</span></div>
+      </div>
+      <dl class="ps">
+        <dt>문제</dt><dd>모델을 바꿔도 해칭이 나오지 않음</dd>
+        <dt>원인</dt><dd>자동으로 짝지은 정답 후보를 <b>한 쌍씩 직접 감사</b>하니 병목은 모델이 아니라 정답 데이터</dd>
+        <dt>해결</dt><dd>리터치 전후 레이어를 같은 캔버스로 확보해 "선·농도 정돈만" 감독하도록 다음 단계 재설계</dd>
+      </dl>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="webtoon"><div class="wrap pj">
+  <div>
+    <h2>웹툰 스타일 LoRA: 모호한 요구를 합격 기준으로</h2>
+    <div class="meta"><span>웹툰 제작사 산학협력 과제 · 1인 전담</span><span class="num">2026.05 ~ 2026.11</span><a href="https://github.com/guswns578/webtoon-style-lora">저장소</a></div>
+    <p class="stack-t">SDXL · LoCon/DoRA · Kohya · ControlNet · CCIP · EVA02 · CSD · Gradio</p>
+    <p>요구는 "작가의 그림체와 캐릭터가 맞아야 한다" 하나뿐이었습니다. 총점으로 판정하면 포즈는 좋은데 다른 캐릭터인 결과가 평균에 묻혀 통과합니다. 그래서 정체성·포즈·스타일·생산 적합성 네 축에 지표와 기준을 따로 두고 자동 평가 코드(Python)로 만들었습니다.</p>
+    <h4>판정기를 믿기 전에 보정</h4>
+    <ul>
+      <li>캐릭터 판별 모델(CCIP)을 정답이 확실한 원본 얼굴 74장으로 다시 맞춤. 얼굴 크롭·오염 제거로 <span class="num">84% → 90.5%</span>, leave-one-out Top-1 <span class="num">90.54%</span>, 균형 정확도 <span class="num">95.37%</span></li>
+      <li>이 임계값은 원본 얼굴 기준이라 생성 얼굴에는 쓰지 않고, 사람 라벨로 보정하기 전까지 별도 임시 기준(<span class="num">0.09</span>)으로 운영</li>
+      <li>속성 판정기(EVA02)와 판정이 크게 어긋나거나 관절을 못 찾은 결과는 실패가 아니라 <b>"검증 불가"로 분류해 사람 검수</b>로 보냄. 보조 판정기는 정확도가 낮아(<span class="num">83.78%</span>) 대체 지표로 쓰지 않음</li>
+    </ul>
+    <h4>실패를 버리지 않고 고쳐 쓰기</h4>
+    <ul>
+      <li>포즈는 맞고 정체성만 틀린 후보는 얼굴 영역만 재생성: CCIP 거리 <span class="num">0.0733 → 0.0429</span>, 포즈 점수 <span class="num">0.733 → 0.737</span> 유지</li>
+      <li>제작사 원고에서 스타일 학습용 약 <span class="num">8,500</span>컷, 캐릭터 <span class="num">806</span>장을 정제하고 NAS로 버전 관리. 캐릭터 8명 모델 학습</li>
+      <li>제작자용 생성·검수 도구(Gradio)를 납품하고 실제 사용 피드백으로 <b>3차례 개선</b>, 자동 테스트 12개</li>
+    </ul>
+  </div>
+  <div class="panel calc" style="position:sticky;top:84px">
+    <h3>통과율을 "필요한 생성 수"로 바꾸기</h3>
+    <p class="small mute" style="margin-top:6px">강한 표정은 시드에 따라 통과율이 50~75%로 흔들렸습니다. 프롬프트를 약하게 만드는 대신, 95% 확률로 쓸 만한 컷 1장을 얻으려면 몇 장을 생성해야 하는지로 바꿔 제작 기준으로 냈습니다.</p>
+    <div class="big"><span class="num" id="nv">5</span><span>장 생성하면</span></div>
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <p style="font-size:15px">1장 이상 통과할 확률 <b class="num" id="pr">96.9%</b> <span class="mute">= 1 − (1 − 통과율)<sup>n</sup></span></p>
+    <div class="ctl"><label for="p">통과율</label><input type="range" id="p" min="30" max="95" step="5" value="50"><b class="num" id="pv">50%</b></div>
+    <div class="pre" role="group" aria-label="실측 통과율"><button type="button" data-p="50" aria-pressed="true">실측 하한 50%</button><button type="button" data-p="75" aria-pressed="false">실측 상한 75%</button></div>
+    <p class="small mute" style="margin:12px 0 0">실측은 표정별 4시드라 신뢰구간이 넓다는 점도 제작 쪽에 함께 알렸습니다.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="action"><div class="wrap">
+  <div class="pj">
+    <div>
+      <h2>상반신 행동 인식: 과거 2초로 지금의 행동 40종을 판정</h2>
+      <div class="meta"><span>정부 지원 연구과제 · 행동 인식 모듈 담당</span><span class="num">2026.09 ~ 진행 중</span><a href="https://github.com/guswns578/upper-body-action-recognition">저장소</a></div>
+      <p class="stack-t">RTMW · PyTorch · MMN (iMiGUE 사전학습) · TCN · Video Swin</p>
+      <p>회의 영상에서 참여자의 관찰 가능한 행동과 발생 시점을 실시간으로 뽑아야 했습니다. 팔 뻗기와 고개 돌리기처럼 동시에 일어나는 행동도 함께 기록하는 40종 다중 라벨 문제입니다. 행동만으로 심리나 의도를 판단하는 일은 범위에서 뺐습니다.</p>
+      <ul>
+        <li><b>추출기 선정</b>: 정답 좌표가 없어 4종을 결측·흔들림·모델 간 합의로 비교해 RTMW 선택 (손목 결측 OpenPose <span class="num">22.4%</span> vs <span class="num">0%</span>)</li>
+        <li><b>MMN 파인튜닝</b>: 출력층을 40종으로 바꾸고 개발 mAP가 가장 높은 96 epoch 사용. 희소 행동에 준 손실 가중치는 추론 때 보정</li>
+        <li><b>선택은 개발셋으로만</b>: 결합 비율은 개발 mAP, 판정 기준 0.20은 개발 micro F1로 고르고 검증셋에서는 확인만</li>
+      </ul>
+    </div>
+    <div>
+      <div class="chips" aria-label="처리 흐름"><span>영상 25fps</span><i><em>→</em><span>RTMW 133점 → 22점</span></i><i><em>→</em><span>MMN 25% + TCN 75%</span></i><i><em>→</em><span class="k">기준 0.20 · 동시 행동 출력</span></i></div>
+      <div class="scroll panel" style="padding:14px 18px">
+        <table>
+          <thead><tr><th>모델 · 검증 64,344창</th><th class="n">mAP</th><th class="n">Top-1</th><th class="n">Top-5</th></tr></thead>
+          <tbody>
+            <tr><td>MMN96 (보정)</td><td class="n num">12.95<span class="mini" style="--w:89.8%"></span></td><td class="n num">41.33</td><td class="n num">81.10</td></tr>
+            <tr><td>TCN (좌표 + 변화량)</td><td class="n num">11.86<span class="mini" style="--w:82.2%"></span></td><td class="n num">34.58</td><td class="n num">73.66</td></tr>
+            <tr class="best"><td>MMN96 25% + TCN 75%</td><td class="n num">14.42<span class="mini" style="--w:100%"></span></td><td class="n num">42.61</td><td class="n num">81.04</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small mute" style="margin-top:10px">수치는 100배 표시. 개발셋은 학습 데이터에서 사람 단위로 분리.</p>
+    </div>
+  </div>
+  <div class="cols2" style="margin-top:36px">
+    <div>
+      <h3>주장하지 않은 것</h3>
+      <ul>
+        <li>같은 검증셋을 여러 번 봤기 때문에 블라인드 테스트 결과라고 하지 않음</li>
+        <li>Top-k는 동시 행동을 다 잡았다는 뜻이 아니라서 <b>동시 행동 전부 포함 4.21%, 정확히 일치 3.31%</b>도 같이 보고</li>
+        <li>배경·경계 비중 실험의 최고 점수가 다른 시드에서 재현되지 않아 채택하지 않음</li>
+        <li>겹치는 창은 독립 표본이 아니고, RGB 결합(13.71)은 다른 표본이라 직접 비교하지 않음</li>
+      </ul>
+    </div>
+    <div>
+      <h3>다음 단계</h3>
+      <ul>
+        <li>ST-GCN++를 같은 2초 입력·같은 창으로 비교</li>
+        <li>실제 회의 영상에 사람 주석(시작·끝, 복수 행동, 관찰 불가)을 달고 구간 단위 정밀도·재현율, 분당 오검출, 지연으로 평가</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="fashion"><div class="wrap pj">
+  <div>
+    <h2>패션 가상 피팅: 정답 사진이 없을 때의 평가</h2>
+    <div class="meta"><span>개인 연구 · 협업 쇼핑몰 상품 이미지</span><span class="num">2026.08 ~ 2026.10</span><a href="https://github.com/guswns578/fashion-vton-research">저장소</a></div>
+    <p class="stack-t">IDM-VTON · SDXL LoRA · ControlNet · IP-Adapter · SAM · DensePose · Blender</p>
+    <p>판매자 얼굴은 유지하고 실제 상품을 입힌 이미지를 만들어야 했는데, 신상품에는 같은 포즈의 착용 정답 사진이 없습니다. 그래서 무엇으로 판단할지부터 정했습니다. 상품 756개, 18,045장을 상품 단위로 나눴고, 드레이프 지표 8개는 통제된 변형으로 먼저 검증해 반응이 맞지 않는 1개를 뺐습니다.</p>
+    <h4>판매자 정체성 유사도 (SFace 코사인)</h4>
+    <div class="bars grow" style="margin-top:12px">
+      <div class="row"><span>LoRA 없음</span><div class="tr"><div class="b q" style="--w:19.6%"></div><div class="th" style="--x:90.7%"></div></div><span class="v num">0.108</span></div>
+      <div class="row"><span>v1 한 줄 캡션</span><div class="tr"><div class="b q" style="--w:52.5%"></div><div class="th" style="--x:90.7%"></div></div><span class="v num">0.289</span></div>
+      <div class="row"><span>v2 캡션 재설계</span><div class="tr"><div class="b" style="--w:84.9%"></div><div class="th" style="--x:90.7%"></div></div><span class="v num">0.467</span></div>
+      <div class="row" style="margin-top:-4px"><span></span><div class="thl"><span style="--x:90.7%;transform:translateX(-92%)">실제 사진끼리 0.499</span></div><span></span></div>
+    </div>
+    <p class="small mute" style="margin-top:10px">기준선 대비 22% → 46% → 94%. v1은 40장에 같은 캡션을 써서 옷·배경·포즈가 트리거 토큰에 흡수됐고, v2는 이미지별 캡션 37종과 얼굴 크롭으로 고쳤습니다. 판매자 얼굴 데이터는 학습 후 서버에서 모두 삭제했습니다.</p>
+  </div>
+  <div>
+    <h3>실행 성공과 품질 성공을 구분한 판단</h3>
+    <div class="scroll" style="margin-top:10px"><table class="stack">
+      <thead><tr><th style="width:40%">상황</th><th>판단</th></tr></thead>
+      <tbody>
+        <tr><td data-l="상황">천 시뮬레이션이 멈춰 있어 수렴한 것처럼 보임</td><td data-l="판단">중력 없는 대조군과 실제로 다르게 움직였는지 비교하는 게이트 (정점 96.5%가 5mm 이상 이동해야 통과)</td></tr>
+        <tr><td data-l="상황">렌더 마스크를 자기 정답으로 쓰면 IoU 1.0</td><td data-l="판단">자기 채점 구성을 기본적으로 거부</td></tr>
+        <tr><td data-l="상황">질감 참조 리파이너의 효과</td><td data-l="판단">참조 유무 차이가 우연과 구별되지 않음 (p = 0.82) → 그 경로 중단</td></tr>
+        <tr><td data-l="상황">LoRA 개선을 학습 loss로 판단</td><td data-l="판단">loss 차이는 소수점 넷째 자리뿐. 생성 → 지표 → 확대 육안으로 판정</td></tr>
+        <tr><td data-l="상황">자동 게이트는 모두 통과, 그런데 끊긴 목걸이가 남음</td><td data-l="판단">자동 게이트만으로 결정하지 않고 확대 육안 검수 병행</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:16px">내보내기 전 검증 게이트에서 보호 영역 변화 <b class="num">0px</b>를 지키도록 했고, 12GB GPU용 IDM-VTON ComfyUI 노드(FP16 + 순차 오프로딩, 768×1024 추론 43초)를 구현했습니다. 자동 테스트 <span class="num">80</span>개.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="ink"><div class="wrap pj">
+  <div>
+    <h2>선화 잉크 변환: 선은 그대로, 잉크만 바꾸기</h2>
+    <div class="meta"><span>산학 후속 연구 · 1인</span><span class="num">2026.08 ~ 진행 중</span><a href="https://github.com/guswns578/ink-transfer-net">저장소</a></div>
+    <p class="stack-t">PyTorch · 픽셀 공간 잔차 네트워크 · SDF · 타일 추론</p>
+    <p>스타일 LoRA를 img2img로 적용하면 선 표현만이 아니라 얼굴·체형·의상 구조까지 바뀝니다. 선 위치는 그대로 두고 잉크 표현만 바꾸는 결정론적 모델을 설계했습니다.</p>
+    <h4>미학습 원고 17개 크롭의 선 소실 평균</h4>
+    <div class="bars grow" style="margin-top:12px">
+      <div class="row"><span>기존 구조</span><div class="tr"><div class="b q" style="--w:97.6%"></div></div><span class="v num">10.74%</span></div>
+      <div class="row"><span>원본 해상도 구조</span><div class="tr"><div class="b q" style="--w:10.7%"></div></div><span class="v num">1.18%</span></div>
+      <div class="row"><span>+ 선 보존 손실</span><div class="tr"><div class="b" style="--w:.4%;min-width:3px"></div></div><span class="v num">0.008%</span></div>
+    </div>
+    <p class="small mute" style="margin-top:12px">오차가 줄어도 화풍을 배웠다는 뜻은 아닙니다. 원본을 그대로 돌려줘도 좋아지는 지표는 단독 성공 기준으로 쓰지 않습니다.</p>
+  </div>
+  <div>
+    <h3>논문</h3>
+    <div class="paper" style="margin-top:12px">
+      <b>웹툰 제작 식자의 초기 말풍선 배치를 위한 콘티–작화 기반 후보 영역 추론 연구</b>
+      <p class="small mute" style="margin:4px 0 8px">2026 대한전자공학회 하계종합학술대회 · 2저자 · 데이터 수집·가공 담당</p>
+      <p style="font-size:15px">콘티와 완성 작화가 짝지어진 공개 데이터가 없어 pseudo-paired 데이터셋을 만들었습니다. 원고의 말풍선 박스를 정답으로 라벨링하고, 말풍선을 지운 작화와 선화 변환 콘티를 만들어 같은 반전 증강을 적용했습니다.</p>
+      <p style="font-size:15px"><b style="display:inline;font-size:inherit">돌아보면</b> 가짜 콘티에 정답 말풍선이 남아 있어 모델이 위치를 베낄 수 있는 구성이었습니다. 다시 한다면 콘티 박스를 그대로 복사하는 기준선부터 비교하겠습니다.</p>
+    </div>
+    <div class="paper">
+      <b>웹툰 시각 요소의 개체·부위별 분리 모델 연구</b>
+      <p class="small mute" style="margin:4px 0 0">2026 한국디지털콘텐츠학회 추계종합학술대회 · 공저 · 포스터 발표 담당</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>일하는 방식</h2>
+  <div class="ways">
+    <div><h3>한 번에 한 변수</h3><p style="margin-top:8px">같은 시드·설정에서 하나만 바꿔 비교합니다. 생성 이미지에는 전체 설정과 모델 해시를 함께 저장합니다.</p></div>
+    <div><h3>에이전트로 빠르게, 검증은 직접</h3><p style="margin-top:8px">Claude Code와 Codex로 구현 속도를 높이고, 실험 설계와 합격 기준은 직접 정합니다. 에이전트 결과는 테스트와 교차 리뷰로 확인합니다.</p></div>
+    <div><h3>안 된 실험도 기록</h3><p style="margin-top:8px">실패한 시도도 이유와 함께 남기고, 근거가 약하면 결론을 미룹니다.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap grid">
+  <div>
+    <h2>연락처</h2>
+    <p class="mute" style="margin-top:12px">guswns253401@skuniv.ac.kr · github.com/guswns578</p>
+    <div class="btns"><a class="btn pri" href="mailto:guswns253401@skuniv.ac.kr">이메일 보내기</a><a class="btn" href="https://github.com/guswns578">GitHub</a></div>
+  </div>
+  <p class="small mute" style="margin:0">모든 수치는 각 저장소의 실험 기록 기준입니다. 작품·제작사·쇼핑몰 이름과 원본 이미지는 협약과 저작권 때문에 싣지 않았습니다.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const fig=$('#flow');
+const axes=['정체성 · CCIP 거리','포즈 · 관절 재검출','스타일 · CSD·선화 분포','생산 적합성 · 누출·붕괴'];
+const outs=[['자동 채택','네 축 모두 기준 통과'],['부분 재생성','정체성만 실패 → 얼굴만 다시'],['사람 검수','판정 불가 · 판정기 불일치']];
+const fails=[[],[[0,'bad']],[[1,'unk']]];
+let G=null;
+const along=(p,f)=>{const L=[];let T=0;for(let i=1;i<p.length;i++){const d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);L.push(d);T+=d}let r=f*T;for(let i=0;i<L.length;i++){if(r<=L[i]||i===L.length-1){const k=L[i]?Math.min(1,r/L[i]):0;return[p[i][0]+(p[i+1][0]-p[i][0])*k,p[i][1]+(p[i+1][1]-p[i][1])*k]}r-=L[i]}return p[p.length-1]};
+const pl=p=>p.map(q=>q.join(',')).join(' ');
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight,v=W<620;
+  let A,B,O,inP,outP;
+  if(!v){
+    const g=Math.max(36,W*.05);
+    A={x:1,y:H/2-46,w:Math.max(112,Math.min(160,W*.15)),h:92};
+    B={x:A.x+A.w+g,y:1,h:H-2};
+    const ox=Math.round(W*.64);B.w=ox-g-B.x;
+    const oh=Math.min(92,(H-28)/3),st=(H-2-oh)/2;
+    O=[0,1,2].map(i=>({x:ox,y:1+i*st,w:W-ox-1,h:oh}));
+    inP=[[A.x+A.w,H/2],[B.x,H/2]];
+    const mx=B.x+B.w+g/2;
+    outP=O.map(o=>[[B.x+B.w,H/2],[mx,H/2],[mx,o.y+o.h/2],[o.x,o.y+o.h/2]]);
+  }else{
+    const x0=30,w=W-x0-1;
+    A={x:x0,y:1,w,h:64};B={x:x0,y:100,w,h:208};
+    O=[0,1,2].map(i=>({x:x0,y:344+i*74,w,h:62}));
+    inP=[[x0+w/2,A.y+A.h],[x0+w/2,B.y]];
+    outP=O.map(o=>[[x0,B.y+B.h-24],[12,B.y+B.h-24],[12,o.y+o.h/2],[o.x,o.y+o.h/2]]);
+  }
+  const r0=v?60:72,st=v?34:(B.h-122)/4;
+  let s=`<polyline class="wire" points="${pl(inP)}"/>`+outP.map(p=>`<polyline class="wire" points="${pl(p)}"/>`).join('');
+  s+=`<rect class="bx" x="${A.x}" y="${A.y}" width="${A.w}" height="${A.h}" rx="10"/>`;
+  s+=v?`<text x="${A.x+16}" y="${A.y+28}" font-size="15" font-weight="700">후보 생성</text><text class="m" x="${A.x+16}" y="${A.y+48}" font-size="13">시드를 바꿔 여러 장</text>`
+      :`<text x="${A.x+A.w/2}" y="${A.y+A.h/2-4}" font-size="15" font-weight="700" text-anchor="middle">후보 생성</text><text class="m" x="${A.x+A.w/2}" y="${A.y+A.h/2+18}" font-size="13" text-anchor="middle">시드 여러 장</text>`;
+  s+=`<rect class="bx" x="${B.x}" y="${B.y}" width="${B.w}" height="${B.h}" rx="12" style="stroke:var(--ink)"/>`;
+  s+=`<text x="${B.x+18}" y="${B.y+32}" font-size="15" font-weight="700">4축 판정 · 축마다 최소 기준</text>`;
+  s+=axes.map((a,i)=>{const y=B.y+r0+i*st;return`<circle class="lamp" cx="${B.x+28}" cy="${y}" r="8" fill="var(--line)" stroke="var(--ink)" stroke-width="1.5"/><text x="${B.x+46}" y="${y+5}" font-size="14">${a}</text>`}).join('');
+  s+=`<text class="m" x="${B.x+18}" y="${B.y+B.h-16}" font-size="13">복합 점수는 정렬에만 사용</text>`;
+  s+=O.map((o,i)=>`<g class="o"><rect class="bx" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="10"/><text x="${o.x+16}" y="${o.y+o.h/2-4}" font-size="15" font-weight="700">${outs[i][0]}</text><text class="m" x="${o.x+16}" y="${o.y+o.h/2+16}" font-size="13">${outs[i][1]}</text></g>`).join('');
+  s+=`<circle id="tok" r="8" fill="var(--yel)" stroke="var(--ink)" stroke-width="2" style="display:none"/>`;
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('aria-hidden','true');svg.innerHTML=s;
+  fig.replaceChildren(svg);
+  G={inP,outP,lamps:[...svg.querySelectorAll('.lamp')],outs:[...svg.querySelectorAll('.o')],tok:svg.querySelector('#tok')};
+  if(RM){G.lamps.forEach(l=>l.setAttribute('fill','var(--ink)'));G.outs[0].classList.add('on')}
+};
+const flowObs=new ResizeObserver(draw);flowObs.observe(fig);
+const C=6000;
+const tick=now=>{
+  if(G){
+    const k=Math.floor(now/C)%3,t=(now%C)/C;let pt=null;
+    if(t<.16)pt=along(G.inP,t/.16);else if(t>=.55&&t<.74)pt=along(G.outP[k],(t-.55)/.19);
+    G.lamps.forEach((l,i)=>{let c='var(--line)';if(t>=.18+i*.08&&t<.97){const f=fails[k].find(x=>x[0]===i);c=f?(f[1]==='bad'?'var(--bad)':'var(--yel)'):'var(--ink)'}l.setAttribute('fill',c)});
+    G.outs.forEach((o,i)=>o.classList.toggle('on',i===k&&t>=.74));
+    if(pt){G.tok.style.display='';G.tok.setAttribute('cx',pt[0]);G.tok.setAttribute('cy',pt[1])}else G.tok.style.display='none';
+  }
+  requestAnimationFrame(tick);
+};
+if(!RM)requestAnimationFrame(tick);
+
+$('#units').innerHTML=Array.from({length:169},(_,i)=>`<i style="--i:${i}"${i>=167?' class="ok"':''}></i>`).join('');
+
+const grows=$$('.grow');
+if('IntersectionObserver' in window&&!RM){
+  const growObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');growObs.unobserve(e.target)}}),{threshold:.35});
+  grows.forEach(g=>growObs.observe(g));
+}else grows.forEach(g=>g.classList.add('in'));
+
+if(!RM)$$('.cu').forEach(el=>{
+  const to=parseFloat(el.dataset.to),d=+el.dataset.d,t0=performance.now();
+  const f=n=>{const p=Math.min(1,(n-t0)/1200),e=1-(1-p)**3;el.textContent=(to*e).toFixed(d);if(p<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+});
+
+const p=$('#p'),pv=$('#pv'),nv=$('#nv'),strip=$('#strip'),pr=$('#pr'),pres=$$('.pre button');
+const calc=()=>{
+  const q=p.value/100,n=Math.max(1,Math.ceil(Math.log(.05)/Math.log(1-q)-1e-9));
+  pv.textContent=p.value+'%';nv.textContent=n;pr.textContent=((1-(1-q)**n)*100).toFixed(1)+'%';
+  strip.innerHTML=Array.from({length:n},(_,i)=>`<span class="cut${i===n-1?' last':''}"></span>`).join('');
+  pres.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p.value)));
+};
+p.addEventListener('input',calc);
+pres.forEach(b=>b.addEventListener('click',()=>{p.value=b.dataset.p;calc()}));
+calc();
+}
+</script>
+</body>
+</html>
